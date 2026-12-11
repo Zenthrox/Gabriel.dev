@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Gabriel Asante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">GA</span><span>gabriel<span class="brand-dot">.</span>dev</span></a>
+      <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation" aria-expanded="false">MENU</button>
+      <div class="sidebar-label">Workspace</div>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-item" href="index.html"><span class="nav-icon">+</span> Overview</a>
+        <a class="nav-item active" href="projects.html"><span class="nav-icon">/</span> Projects</a>
+        <a class="nav-item" href="salary.html"><span class="nav-icon">GH</span> Salary tool</a>
+        <a class="nav-item" href="stack.html"><span class="nav-icon">{ }</span> Stack</a>
+        <a class="nav-item" href="about.html"><span class="nav-icon">i</span> About me</a>
+      </nav>
+      <div class="sidebar-footer"><div class="mini-avatar">GA</div><div><strong>Gabriel Asante</strong><span>Frontend & Web Developer</span></div><span class="status-dot"></span></div>
+    </aside>
+    <main class="main-content" id="top">
+      <header class="topbar"><div class="breadcrumb"><span>Workspace</span><b>/</b><strong>Projects</strong></div><div class="topbar-actions"><span class="live-badge"><span class="status-dot"></span> Available for select projects</span><button class="icon-button" type="button" aria-label="Toggle theme" id="themeToggle">◐</button><a class="contact-button" href="mailto:gabrielasante.org@gmail.com">Start a conversation <span>↗</span></a></div></header>
+      <section class="content-wrap">
+        <div class="section-heading">
+          <div><span class="section-kicker">Selected output</span><h2>Things I have shipped</h2></div>
+          <div class="filter-tabs" role="tablist" aria-label="Project categories"><button class="filter-tab active" data-filter="all" type="button">All work</button><button class="filter-tab" data-filter="platform" type="button">Platforms</button><button class="filter-tab" data-filter="systems" type="button">Systems</button></div>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card featured-project" data-category="platform" data-project="stusil"><div class="project-visual visual-coral"><span class="project-number">01</span><div class="visual-window"><div class="window-bar"><i></i><i></i><i></i></div><div class="chart-row"><b>Team</b><span>2025—26</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="project-info"><div><span class="project-type">Technical leadership</span><h3>Stusil</h3></div><a class="round-arrow" href="#contact" aria-label="View Stusil">↗</a></div><p>Led remote teammates across the product build, shared design and development support, and helped convert student ideas into working competitions and platforms.</p><div class="tag-row"><span>Leadership</span><span>Next.js</span><span>Supabase</span></div></article>
+          <article class="project-card" data-category="platform" data-project="vcrypt"><div class="project-visual visual-blue"><span class="project-number">02</span><div class="terminal-window"><span>$ trade --secure</span><span class="terminal-success">✓ frontend shipped</span><span>$ users --active</span><span class="terminal-dim">fintech / product / growth</span></div></div><div class="project-info"><div><span class="project-type">Fintech frontend</span><h3>Vcrypt Finance</h3></div><a class="round-arrow" href="#contact" aria-label="View Vcrypt Finance">↗</a></div><p>Built and maintained a responsive fintech journal and trading platform, presenting products and services clearly across devices.</p><div class="tag-row"><span>Frontend</span><span>JavaScript</span><span>UI</span></div></article>
+          <article class="project-card" data-category="platform" data-project="commerce"><div class="project-visual visual-lime"><span class="project-number">03</span><div class="phone-mock"><span>STORE</span><strong>Sales</strong><small>designed for growth</small><div class="phone-line"></div><div class="phone-line short"></div></div></div><div class="project-info"><div><span class="project-type">Freelance commerce</span><h3>Ghanaian Online Stores</h3></div><a class="round-arrow" href="#contact" aria-label="View commerce work">↗</a></div><p>Created small online stores for local businesses, covering storefront setup, collections, product management, and payment flows.</p><div class="tag-row"><span>Next.js</span><span>WordPress</span><span>Commerce</span></div></article>
+          <article class="project-card" data-category="systems" data-project="tickets"><div class="project-visual visual-coral"><span class="project-number">04</span><div class="visual-window"><div class="window-bar"><i></i><i></i><i></i></div><div class="chart-row"><b>Tickets</b><span>Empire</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="project-info"><div><span class="project-type">Product operations</span><h3>Tickets Empire</h3></div><a class="round-arrow" href="#contact" aria-label="View Tickets Empire">↗</a></div><p>Led pricing and listing operations, improving inventory clarity and helping teams present event offerings consistently.</p><div class="tag-row"><span>Listings</span><span>Pricing</span><span>Operations</span></div></article>
+        </div>
+        <footer><span>© 2026 Gabriel Asante</span><span>Built with care & good questions</span><a href="#top">Back to top ↑</a></footer>
+      </section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true"><section class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" type="button" aria-label="Close project details">×</button><span class="section-kicker" id="modalType">Case study</span><h2 id="modalTitle">Project title</h2><p id="modalDescription"></p><div class="modal-detail-grid"><div><span>Role</span><strong id="modalRole"></strong></div><div><span>Outcome</span><strong id="modalOutcome"></strong></div></div><div class="tag-row" id="modalTags"></div><a class="primary-button" href="mailto:gabrielasante.org@gmail.com">Discuss a similar project <span>↗</span></a></section></div>
+  <script src="script.js"></script>
+</body>
+</html>
