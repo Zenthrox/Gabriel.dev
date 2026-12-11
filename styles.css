@@ -225,3 +225,37 @@ body.portfolio[data-theme="dark"] .button { background: #e5efdc; color: #142018;
   .header-actions { margin-left: auto; }
   .theme-toggle { width: 36px; height: 36px; flex-basis: 36px; }
 }
+
+
+/* Theme variables are attached to the document root so every page section inherits them. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --site-bg: #101613;
+  --site-ink: #edf2e9;
+  --site-muted: #a0ada3;
+  --site-line: #303c34;
+  --site-dark: #080d0b;
+  --site-white: #18211c;
+}
+html[data-theme="dark"] body.portfolio { background: var(--site-bg); color: var(--site-ink); }
+html[data-theme="dark"] body.portfolio .site-header { background: rgba(16,22,19,.96); }
+html[data-theme="dark"] body.portfolio .builder-section,
+html[data-theme="dark"] body.portfolio .about-feature,
+html[data-theme="dark"] body.portfolio .page-cta { background: #1b2620; }
+html[data-theme="dark"] body.portfolio .hero-lede,
+html[data-theme="dark"] body.portfolio .builder-copy > p:not(.builder-lede),
+html[data-theme="dark"] body.portfolio .capability-grid p,
+html[data-theme="dark"] body.portfolio .page-intro > p:last-child,
+html[data-theme="dark"] body.portfolio .project-detail-copy > p:not(.eyebrow),
+html[data-theme="dark"] body.portfolio .about-feature p:not(.eyebrow),
+html[data-theme="dark"] body.portfolio .about-columns p:not(.eyebrow),
+html[data-theme="dark"] body.portfolio .expertise-list p,
+html[data-theme="dark"] body.portfolio .work-card > p { color: #aab6ad; }
+html[data-theme="dark"] body.portfolio .portrait-card { background: #26342b; }
+html[data-theme="dark"] body.portfolio .portrait-top,
+html[data-theme="dark"] body.portfolio .portrait-bottom { color: #c1ccc2; }
+html[data-theme="dark"] body.portfolio .portrait-bottom strong { color: var(--site-ink); }
+html[data-theme="dark"] body.portfolio .portrait-placeholder { background: linear-gradient(145deg,#536454,#34483a); }
+html[data-theme="dark"] body.portfolio .about-monogram { background: #405747; }
+html[data-theme="dark"] body.portfolio .text-link { color: var(--site-ink); border-color: #68766c; }
+html[data-theme="dark"] body.portfolio .button { background: #e5efdc; color: #142018; }
