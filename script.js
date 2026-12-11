@@ -13,6 +13,26 @@
       menuButton.querySelector('span').textContent = '☰';
     }));
   }
+  const themeButton = document.querySelector('#themeToggle');
+  const storedTheme = (() => { try { return localStorage.getItem('gabriel-site-theme'); } catch { return null; } })();
+  const preferredTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const applyTheme = theme => {
+    document.body.dataset.theme = theme;
+    if (themeButton) {
+      themeButton.textContent = theme === 'dark' ? '☀' : '☾';
+      themeButton.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+      themeButton.title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    }
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#101613' : '#f2f1eb');
+  };
+  applyTheme(storedTheme === 'dark' || storedTheme === 'light' ? storedTheme : preferredTheme);
+  if (themeButton) themeButton.addEventListener('click', () => {
+    const nextTheme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(nextTheme);
+    try { localStorage.setItem('gabriel-site-theme', nextTheme); } catch {}
+  });
   const filters = document.querySelectorAll('.filter-tab');
   const cards = document.querySelectorAll('[data-category]');
   filters.forEach(button => button.addEventListener('click', () => {
