@@ -230,6 +230,14 @@ body.portfolio[data-theme="dark"] .button { background: #e5efdc; color: #142018;
 /* Theme variables are attached to the document root so every page section inherits them. */
 html[data-theme="dark"] {
   color-scheme: dark;
+  /* Shared utility-page palette (salary tracker uses the legacy tokens). */
+  --ink: #edf2e9;
+  --muted: #a0ada3;
+  --paper: #101613;
+  --surface: #18211c;
+  --line: #303c34;
+  --sidebar-bg: #080d0b;
+  --sidebar-text: #f4f6ef;
   --site-bg: #101613;
   --site-ink: #edf2e9;
   --site-muted: #a0ada3;
@@ -238,6 +246,43 @@ html[data-theme="dark"] {
   --site-white: #18211c;
 }
 html[data-theme="dark"] body.portfolio { background: var(--site-bg); color: var(--site-ink); }
+html[data-theme="dark"] body:not(.portfolio) {
+  background: var(--paper);
+  color: var(--ink);
+}
+html[data-theme="dark"] body:not(.portfolio) .topbar,
+html[data-theme="dark"] body:not(.portfolio) .monthly-summary,
+html[data-theme="dark"] body:not(.portfolio) .salary-summary {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+html[data-theme="dark"] body:not(.portfolio) .live-badge,
+html[data-theme="dark"] body:not(.portfolio) .salary-note,
+html[data-theme="dark"] body:not(.portfolio) .salary-period,
+html[data-theme="dark"] body:not(.portfolio) .salary-field label {
+  color: var(--muted);
+}
+html[data-theme="dark"] body:not(.portfolio) .month-input,
+html[data-theme="dark"] body:not(.portfolio) .month-input input,
+html[data-theme="dark"] body:not(.portfolio) .attendance-row select,
+html[data-theme="dark"] body:not(.portfolio) .attendance-row input,
+html[data-theme="dark"] body:not(.portfolio) .currency-input,
+html[data-theme="dark"] body:not(.portfolio) .currency-input input {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-theme="dark"] body:not(.portfolio) .attendance-heading,
+html[data-theme="dark"] body:not(.portfolio) .attendance-table-head,
+html[data-theme="dark"] body:not(.portfolio) .attendance-row,
+html[data-theme="dark"] body:not(.portfolio) .monthly-summary th,
+html[data-theme="dark"] body:not(.portfolio) .monthly-summary td {
+  border-color: var(--line);
+}
+html[data-theme="dark"] body:not(.portfolio) .content-wrap footer a {
+  color: var(--ink);
+}
+
 html[data-theme="dark"] body.portfolio .site-header { background: rgba(16,22,19,.96); }
 html[data-theme="dark"] body.portfolio .builder-section,
 html[data-theme="dark"] body.portfolio .about-feature,
