@@ -7,7 +7,7 @@ module.exports = async function handler(req, res) {
   if (origin && (!host || new URL(origin).host !== host)) return res.status(403).json({ error: 'Invalid request origin' });
 
   const rawCookie = req.headers.cookie || '';
-  const match = rawCookie.match(/(?:^|;\\s*)salary_admin_session=([^;]+)/);
+  const match = rawCookie.match(/(?:^|;\s*)salary_admin_session=([^;]+)/);
   if (match) {
     try {
       const token = decodeURIComponent(match[1]);
