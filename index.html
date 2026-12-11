@@ -3,42 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Zenthrox Orinthal, a senior IT programmer building resilient digital products.">
-  <title>Zenthrox Orinthal | Product-minded IT programmer</title>
+  <meta name="description" content="Portfolio of Gabriel Asante, a frontend and web developer building practical digital products.">
+  <title>Gabriel Asante | Frontend & Fintech Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="dashboard-page">
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#top" aria-label="Zenthrox Orinthal home">
-        <span class="brand-mark">ZO</span>
-        <span>zenthrox<span class="brand-dot">.</span>dev</span>
+      <a class="brand" href="index.html" aria-label="Gabriel Asante home">
+        <span class="brand-mark">GA</span>
+        <span>gabriel<span class="brand-dot">.</span>dev</span>
       </a>
       <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation" aria-expanded="false">MENU</button>
 
       <div class="sidebar-label">Workspace</div>
       <nav class="main-nav" aria-label="Primary navigation">
-        <a class="nav-item active" href="#overview"><span class="nav-icon">+</span> Overview</a>
-        <a class="nav-item" href="#projects"><span class="nav-icon">/</span> Projects</a>
-        <a class="nav-item" href="#stack"><span class="nav-icon">{ }</span> Stack</a>
-        <a class="nav-item" href="#about"><span class="nav-icon">i</span> About me</a>
+        <a class="nav-item active" href="index.html"><span class="nav-icon">+</span> Overview</a>
+        <a class="nav-item" href="projects.html"><span class="nav-icon">/</span> Projects</a>
+        <a class="nav-item" href="salary.html"><span class="nav-icon">GH</span> Salary tool</a>
+        <a class="nav-item" href="stack.html"><span class="nav-icon">{ }</span> Stack</a>
+        <a class="nav-item" href="about.html"><span class="nav-icon">i</span> About me</a>
       </nav>
 
       <div class="sidebar-label">Connect</div>
       <nav class="main-nav" aria-label="Social navigation">
-        <a class="nav-item" href="mailto:hello@zenthrox.dev"><span class="nav-icon">@</span> Email me</a>
+        <a class="nav-item" href="mailto:gabrielasante.org@gmail.com"><span class="nav-icon">@</span> Email me</a>
         <a class="nav-item" href="https://github.com" target="_blank" rel="noreferrer"><span class="nav-icon">GH</span> GitHub <span class="external">↗</span></a>
-        <a class="nav-item" href="https://linkedin.com" target="_blank" rel="noreferrer"><span class="nav-icon">in</span> LinkedIn <span class="external">↗</span></a>
+        <a class="nav-item" href="https://linkedin.com/in/gabriel-asante-172903373" target="_blank" rel="noreferrer"><span class="nav-icon">in</span> LinkedIn <span class="external">↗</span></a>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="mini-avatar">ZO</div>
+        <div class="mini-avatar">GA</div>
         <div>
-          <strong>Zenthrox Orinthal</strong>
-          <span>Senior IT programmer</span>
+          <strong>Gabriel Asante</strong>
+          <span>Frontend & Web Developer</span>
         </div>
         <span class="status-dot"></span>
       </div>
@@ -50,33 +51,73 @@
         <div class="topbar-actions">
           <span class="live-badge"><span class="status-dot"></span> Available for select projects</span>
           <button class="icon-button" type="button" aria-label="Toggle theme" id="themeToggle">◐</button>
-          <a class="contact-button" href="mailto:hello@zenthrox.dev">Start a conversation <span>↗</span></a>
+          <a class="contact-button" href="mailto:gabrielasante.org@gmail.com">Start a conversation <span>↗</span></a>
         </div>
       </header>
 
       <section class="content-wrap" id="overview">
+        <section class="dashboard">
+          <div class="dashboard-heading">
+            <div><span class="section-kicker">Workspace / Today</span><h1>Good morning,<br><em>Gabriel.</em></h1></div>
+            <a class="primary-button" href="salary.html">Open salary tracker <span>↗</span></a>
+          </div>
+          <div class="dashboard-grid">
+            <article class="dashboard-card dashboard-feature">
+              <div class="dashboard-card-head"><span>Monthly salary</span><strong>DEC 2026</strong></div>
+              <div class="dashboard-net"><span>Estimated net</span><b id="dashboardNet">GH¢ 0.00</b></div>
+              <div class="dashboard-mini-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <a href="salary.html">View attendance & payroll <span>→</span></a>
+            </article>
+            <article class="dashboard-card">
+              <div class="dashboard-card-head"><span>Projects</span><strong>04</strong></div>
+              <b class="dashboard-stat">Selected work</b>
+              <p>Operations, infrastructure, internal tools, and web platforms.</p>
+              <a href="projects.html">Browse projects <span>→</span></a>
+            </article>
+            <article class="dashboard-card">
+              <div class="dashboard-card-head"><span>Toolkit</span><strong>03</strong></div>
+              <b class="dashboard-stat">Core disciplines</b>
+              <p>Frontend systems, backend architecture, and cloud infrastructure.</p>
+              <a href="stack.html">View stack <span>→</span></a>
+            </article>
+          </div>
+          <div class="dashboard-bottom">
+            <article class="dashboard-activity">
+              <div class="dashboard-card-head"><span>Recent workspace</span><strong>LIVE</strong></div>
+              <div class="activity-row"><span>01</span><strong>Salary tracker</strong><small>Attendance and SSNIT</small><a href="salary.html">Open ↗</a></div>
+              <div class="activity-row"><span>02</span><strong>Vcrypt Finance</strong><small>Frontend fintech product</small><a href="projects.html">View ↗</a></div>
+              <div class="activity-row"><span>03</span><strong>About Gabriel</strong><small>Profile and experience</small><a href="about.html">Read ↗</a></div>
+            </article>
+            <article class="dashboard-status">
+              <span class="section-kicker">Availability</span>
+              <h2>Open for<br><em>good work.</em></h2>
+              <a class="contact-circle dashboard-contact" href="mailto:gabrielasante.org@gmail.com">Get in touch <span>↗</span></a>
+            </article>
+          </div>
+        </section>
+
         <div class="hero-grid">
           <div class="hero-copy reveal">
             <div class="eyebrow"><span class="pulse"></span> Product-minded engineering</div>
             <h1>Building systems<br><em>people trust.</em></h1>
-            <p class="hero-intro">I am Zenthrox, an IT programmer with 6 years of experience turning complex operations into clear, dependable software.</p>
+            <p class="hero-intro">I build fast, accessible websites and web products with Next.js, React, WordPress, Supabase, and practical product thinking.</p>
             <div class="hero-actions">
               <a class="primary-button" href="#projects">Explore my work <span>↓</span></a>
-              <a class="text-button" href="mailto:hello@zenthrox.dev">Let's talk <span>↗</span></a>
+              <a class="text-button" href="mailto:gabrielasante.org@gmail.com">Let's talk <span>↗</span></a>
             </div>
             <div class="hero-meta">
               <div><span class="meta-label">Based in</span><strong>Accra, Ghana</strong></div>
               <div><span class="meta-label">Timezone</span><strong>GMT</strong></div>
-              <div><span class="meta-label">Experience</span><strong>06 years</strong></div>
+              <div><span class="meta-label">Focus</span><strong>Web & Fintech</strong></div>
             </div>
           </div>
           <div class="profile-panel reveal reveal-delay">
             <div class="panel-topline"><span>PROFILE / 001</span><span class="panel-menu">•••</span></div>
             <div class="profile-image-wrap">
-              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85" alt="Zenthrox Orinthal smiling" class="profile-image">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85" alt="Gabriel Asante smiling" class="profile-image">
               <span class="image-tag">01 / 04</span>
             </div>
-            <div class="profile-caption"><span>Zenthrox Orinthal</span><span>IT / SYSTEMS</span></div>
+            <div class="profile-caption"><span>Gabriel Asante</span><span>WEB / FINTECH</span></div>
           </div>
         </div>
 
@@ -90,31 +131,90 @@
         </div>
 
         <div class="projects-grid">
-          <article class="project-card featured-project" data-category="platform" data-project="northstar">
-            <div class="project-visual visual-coral"><span class="project-number">01</span><div class="visual-window"><div class="window-bar"><i></i><i></i><i></i></div><div class="chart-row"><b>84.2%</b><span>+12.4%</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-            <div class="project-info"><div><span class="project-type">Operations platform</span><h3>Northstar Console</h3></div><a class="round-arrow" href="#contact" aria-label="View Northstar Console">↗</a></div>
-            <p>A calm, real-time command center for distributed logistics teams.</p>
-            <div class="tag-row"><span>React</span><span>Node.js</span><span>Postgres</span></div>
+          <article class="project-card featured-project" data-category="platform" data-project="stusil">
+            <div class="project-visual visual-coral"><span class="project-number">01</span><div class="visual-window"><div class="window-bar"><i></i><i></i><i></i></div><div class="chart-row"><b>Team</b><span>2025—26</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+            <div class="project-info"><div><span class="project-type">Technical leadership</span><h3>Stusil</h3></div><a class="round-arrow" href="#contact" aria-label="View Stusil">↗</a></div>
+            <p>Led remote teammates and helped turn student ideas into competitions and working platforms.</p>
+            <div class="tag-row"><span>Leadership</span><span>Next.js</span><span>Supabase</span></div>
           </article>
-          <article class="project-card" data-category="systems" data-project="signal">
-            <div class="project-visual visual-blue"><span class="project-number">02</span><div class="terminal-window"><span>$ deploy --production</span><span class="terminal-success">✓ completed in 42s</span><span>$ monitoring --live</span><span class="terminal-dim">latency: 28ms / uptime: 99.99%</span></div></div>
-            <div class="project-info"><div><span class="project-type">Infrastructure</span><h3>Signal Relay</h3></div><a class="round-arrow" href="#contact" aria-label="View Signal Relay">↗</a></div>
-            <p>Event-driven infrastructure that makes critical data feel instant.</p>
-            <div class="tag-row"><span>Go</span><span>AWS</span><span>Terraform</span></div>
+          <article class="project-card" data-category="systems" data-project="vcrypt">
+            <div class="project-visual visual-blue"><span class="project-number">02</span><div class="terminal-window"><span>$ trade --secure</span><span class="terminal-success">✓ frontend shipped</span><span>$ users --active</span><span class="terminal-dim">fintech / product / growth</span></div></div>
+            <div class="project-info"><div><span class="project-type">Fintech frontend</span><h3>Vcrypt Finance</h3></div><a class="round-arrow" href="#contact" aria-label="View Vcrypt Finance">↗</a></div>
+            <p>Built responsive fintech interfaces for products and services across devices.</p>
+            <div class="tag-row"><span>Frontend</span><span>JavaScript</span><span>UI</span></div>
           </article>
-          <article class="project-card" data-category="platform" data-project="relay">
-            <div class="project-visual visual-lime"><span class="project-number">03</span><div class="phone-mock"><span>INBOX</span><strong>4,281</strong><small>messages processed</small><div class="phone-line"></div><div class="phone-line short"></div></div></div>
-            <div class="project-info"><div><span class="project-type">Internal tooling</span><h3>Relay Inbox</h3></div><a class="round-arrow" href="#contact" aria-label="View Relay Inbox">↗</a></div>
-            <p>A smarter triage workflow that gave a support team its time back.</p>
-            <div class="tag-row"><span>TypeScript</span><span>GraphQL</span><span>Redis</span></div>
+          <article class="project-card" data-category="platform" data-project="commerce">
+            <div class="project-visual visual-lime"><span class="project-number">03</span><div class="phone-mock"><span>STORE</span><strong>Sales</strong><small>designed for growth</small><div class="phone-line"></div><div class="phone-line short"></div></div></div>
+            <div class="project-info"><div><span class="project-type">Freelance commerce</span><h3>Ghanaian Online Stores</h3></div><a class="round-arrow" href="#contact" aria-label="View commerce work">↗</a></div>
+            <p>Built small online stores with responsive storefronts and practical product flows.</p>
+            <div class="tag-row"><span>Next.js</span><span>WordPress</span><span>Commerce</span></div>
           </article>
-          <article class="project-card" data-category="platform" data-project="stusil">
-            <div class="project-visual visual-coral"><span class="project-number">04</span><div class="visual-window"><div class="window-bar"><i></i><i></i><i></i></div><div class="chart-row"><b>stusil</b><span>online</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-            <div class="project-info"><div><span class="project-type">Web platform</span><h3>stusil.online</h3></div><a class="round-arrow" href="#contact" aria-label="View Stusil online">↗</a></div>
-            <p>Built and helped shape the web presence for Stusil with a clean, modern experience focused on clarity and growth.</p>
-            <div class="tag-row"><span>Web Design</span><span>Frontend</span><span>Brand UI</span></div>
+          <article class="project-card" data-category="systems" data-project="tickets">
+            <div class="project-visual visual-coral"><span class="project-number">04</span><div class="visual-window"><div class="window-bar"><i></i><i></i><i></i></div><div class="chart-row"><b>Tickets</b><span>Empire</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+            <div class="project-info"><div><span class="project-type">Product operations</span><h3>Tickets Empire</h3></div><a class="round-arrow" href="#contact" aria-label="View Tickets Empire">↗</a></div>
+            <p>Led pricing and listing operations, keeping event inventory clear and consistently presented.</p>
+            <div class="tag-row"><span>Listings</span><span>Pricing</span><span>Operations</span></div>
           </article>
         </div>
+
+        <section class="salary-panel" id="salary">
+          <div class="salary-heading">
+            <div>
+              <span class="section-kicker">Work & salary tracker</span>
+              <h2>Attendance and<br><em>monthly pay.</em></h2>
+            </div>
+            <div class="salary-period"><span>Workbook source</span><strong>GHS / Worked day</strong></div>
+          </div>
+
+          <div class="tracker-settings" id="salaryForm">
+            <div class="salary-field">
+              <label for="dailyRate">Daily rate</label>
+              <div class="currency-input"><span>GH¢</span><input id="dailyRate" type="number" min="0" step="0.01" value="97" inputmode="decimal"></div>
+            </div>
+            <div class="salary-field">
+              <label for="ssnitRate">SSNIT employee rate</label>
+              <div class="currency-input"><span>%</span><input id="ssnitRate" type="number" min="0" max="100" step="0.1" value="5.5" inputmode="decimal"></div>
+            </div>
+            <div class="salary-field">
+              <label for="hoursPerShift">Hours per shift</label>
+              <div class="currency-input"><span>HRS</span><input id="hoursPerShift" type="number" min="0" step="0.5" value="8" inputmode="decimal"></div>
+            </div>
+            <div class="salary-field">
+              <label for="trackerMonth">Tracker month</label>
+              <div class="month-input"><input id="trackerMonth" type="month"></div>
+            </div>
+          </div>
+
+          <div class="salary-workspace tracker-workspace">
+            <div class="attendance-panel">
+              <div class="attendance-heading"><div><span class="summary-label">Attendance log</span><strong id="attendanceMonthLabel">This month</strong></div><span class="attendance-live"><i></i> Live</span></div>
+              <div class="attendance-table-head"><span>Date</span><span>Status</span><span>Shift</span><span>Note</span></div>
+              <div class="attendance-list" id="attendanceList"></div>
+            </div>
+
+            <aside class="salary-summary tracker-summary" aria-live="polite">
+              <div class="summary-label">Monthly estimate</div>
+              <div class="net-pay" id="netPay">GH¢ 0.00</div>
+              <div class="summary-bar" aria-hidden="true"><span id="netBar"></span><i id="deductionBar"></i></div>
+              <div class="summary-legend"><span><i class="legend-net"></i> Net pay</span><span><i class="legend-deductions"></i> SSNIT</span></div>
+              <dl class="salary-breakdown">
+                <div><dt>Days worked</dt><dd id="workedDays">0</dd></div>
+                <div><dt>Days not worked</dt><dd id="notWorkedDays">0</dd></div>
+                <div><dt>Marked absent</dt><dd id="absentDays">0</dd></div>
+                <div><dt>Hours worked</dt><dd id="workedHours">0</dd></div>
+                <div><dt>Gross pay</dt><dd id="grossPay">GH¢ 0.00</dd></div>
+                <div><dt>SSNIT deduction</dt><dd id="ssnitDeduction">GH¢ 0.00</dd></div>
+                <div class="breakdown-total"><dt>Net pay</dt><dd id="totalNetPay">GH¢ 0.00</dd></div>
+              </dl>
+              <p class="salary-note">Based on the workbook: worked days × daily rate; SSNIT at 5.5%. PAYE and Tier 2 are not included.</p>
+            </aside>
+          </div>
+
+          <div class="monthly-summary">
+            <div class="attendance-heading"><div><span class="summary-label">Monthly summary</span><strong>Rolling 12 months</strong></div></div>
+            <div class="monthly-table-wrap"><table><thead><tr><th>Month</th><th>Worked</th><th>Not worked</th><th>Absent</th><th>Gross</th><th>SSNIT</th><th>Net</th></tr></thead><tbody id="monthlySummaryRows"></tbody></table></div>
+          </div>
+        </section>
 
         <section class="lower-grid" id="stack">
           <div class="stack-panel">
@@ -128,17 +228,18 @@
           <section class="about-panel" id="about">
             <div class="section-kicker">About me</div>
             <div class="about-intro">
-              <h2>Hey, I'm <em>Zenthrox Orinthal</em> — a developer, computer science student at the University of Ghana, and a builder at heart.</h2>
-              <p>My journey into tech started with a simple question: <em>"How does this actually work?"</em> That curiosity never left. Six years later, it's still what drives me — whether I'm untangling a tricky bug, designing a clean interface, or learning something completely new just because I want to understand it.</p>
-              <p>I'm currently studying Computer Science at the University of Ghana, but my experience goes well beyond the classroom. Over the past six years, I've built and shipped real projects, led teams, and worked with clients who needed things done right.</p>
+              <h2>Hey, I'm <em>Gabriel Asante</em> — a developer focused on web platforms, fintech products, and small business commerce.</h2>
+              <p>I build with Next.js, React, WordPress, and Supabase, turning product ideas into fast, accessible, and maintainable websites.</p>
+              <p>My experience includes freelance development, technical lead work, fintech frontend delivery, and team leadership for pricing and listings.</p>
             </div>
             <div class="about-details">
               <div>
                 <h3>What I've Been Up To</h3>
                 <ul>
-                  <li><strong>Head of Web Development at Stusil</strong> — leading the web team, setting direction, and making sure we deliver quality work.</li>
-                  <li><strong>Frontend Developer at Vcrypt Finance</strong> — building responsive, user-focused interfaces for a fintech product.</li>
-                  <li><strong>Self Portfolio</strong> — designed and developed my own portfolio from scratch (you're looking at it).</li>
+                  <li><strong>Freelance Web Developer</strong> — 2023 to present, building commerce and business websites.</li>
+                  <li><strong>Technical Lead at Stusil</strong> — December 2025 to August 2026.</li>
+                  <li><strong>Frontend Developer at Vcrypt Finance</strong> — February 2024 to November 2025.</li>
+                  <li><strong>Team Lead at Tickets Empire</strong> — February to May 2024.</li>
                 </ul>
               </div>
               <div>
@@ -150,17 +251,17 @@
             </div>
             <div class="about-cta">
               <h3>Let's Work Together</h3>
-              <p>I'm open to freelance projects and collaborations. If you've got an idea that needs building — or just want to talk tech — <a href="mailto:hello@zenthrox.dev">I'd love to hear from you.</a></p>
+              <p>I'm open to freelance projects and collaborations. If you've got an idea that needs building — or just want to talk tech — <a href="mailto:gabrielasante.org@gmail.com">I'd love to hear from you.</a></p>
             </div>
           </section>
         </section>
 
         <section class="contact-panel" id="contact">
           <div><span class="section-kicker">Have a knotty problem?</span><h2>Let's make it<br><em>make sense.</em></h2></div>
-          <a class="contact-circle" href="mailto:hello@zenthrox.dev" aria-label="Email Zenthrox Orinthal">Get in touch <span>↗</span></a>
+          <a class="contact-circle" href="mailto:gabrielasante.org@gmail.com" aria-label="Email Gabriel Asante">Get in touch <span>↗</span></a>
         </section>
 
-        <footer><span>© 2026 Zenthrox Orinthal</span><span>Built with care & good questions</span><a href="#top">Back to top ↑</a></footer>
+        <footer><span>© 2026 Gabriel Asante</span><span>Built with care & good questions</span><a href="#top">Back to top ↑</a></footer>
       </section>
     </main>
   </div>
@@ -175,7 +276,7 @@
         <div><span>Outcome</span><strong id="modalOutcome"></strong></div>
       </div>
       <div class="tag-row" id="modalTags"></div>
-      <a class="primary-button" href="mailto:hello@zenthrox.dev">Discuss a similar project <span>↗</span></a>
+      <a class="primary-button" href="mailto:gabrielasante.org@gmail.com">Discuss a similar project <span>↗</span></a>
     </section>
   </div>
   <script src="script.js"></script>
