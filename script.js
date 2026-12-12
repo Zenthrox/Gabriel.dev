@@ -13,6 +13,52 @@
       menuButton.querySelector('span').textContent = '☰';
     }));
   }
+  if (nav) {
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+    nav.querySelectorAll('a').forEach(link => {
+      const target = link.getAttribute('href');
+      if (target === currentPage) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      }
+    });
+  }
+  const activityList = document.getElementById('githubActivityList');
+  if (activityList) {
+    const labels = {
+      PushEvent: 'Pushed code',
+      PullRequestEvent: 'Worked on a pull request',
+      IssuesEvent: 'Updated an issue',
+      CreateEvent: 'Created a branch or repository',
+      ReleaseEvent: 'Published a release',
+      ForkEvent: 'Forked a repository',
+      WatchEvent: 'Starred a repository'
+    };
+    fetch('https://api.github.com/users/Zenthrox/events/public?per_page=5', {
+      headers: { Accept: 'application/vnd.github+json' }
+    }).then(response => {
+      if (!response.ok) throw new Error('GitHub activity is temporarily unavailable.');
+      return response.json();
+    }).then(events => {
+      activityList.replaceChildren();
+      const visible = events.filter(event => labels[event.type]).slice(0, 4);
+      if (!visible.length) throw new Error('No recent public activity to display yet.');
+      visible.forEach(event => {
+        const item = document.createElement('article');
+        const title = document.createElement('strong');
+        const repoName = document.createElement('span');
+        const time = document.createElement('time');
+        title.textContent = labels[event.type];
+        repoName.textContent = event.repo?.name || 'GitHub repository';
+        time.textContent = new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(event.created_at));
+        time.dateTime = event.created_at;
+        item.append(title, repoName, time);
+        activityList.append(item);
+      });
+    }).catch(() => {
+      activityList.innerHTML = '<p class="activity-fallback">Recent public activity could not be loaded. Visit the GitHub profile for repositories and updates.</p>';
+    });
+  }
   const themeButton = document.querySelector('#themeToggle');
   const readTheme = () => {
     try { return localStorage.getItem('gabriel-site-theme'); } catch { return null; }
