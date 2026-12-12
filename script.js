@@ -13,6 +13,37 @@
       menuButton.querySelector('span').textContent = '☰';
     }));
   }
+  const themeButton = document.querySelector('#themeToggle');
+  const readTheme = () => {
+    try { return localStorage.getItem('gabriel-site-theme'); } catch { return null; }
+  };
+  const preferredTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const applyTheme = theme => {
+    const selected = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = selected;
+    document.body.dataset.theme = selected;
+    document.documentElement.style.colorScheme = selected;
+    const button = document.querySelector('#themeToggle');
+    if (button) {
+      button.textContent = selected === 'dark' ? '☀' : '☾';
+      button.setAttribute('aria-label', selected === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      button.setAttribute('aria-pressed', String(selected === 'dark'));
+      button.title = selected === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    }
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', selected === 'dark' ? '#101613' : '#f2f1eb');
+  };
+  const savedTheme = readTheme();
+  applyTheme(savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : preferredTheme);
+  // Delegate the click so the control still works if page markup is adjusted later.
+  document.addEventListener('click', event => {
+    const button = event.target.closest('#themeToggle');
+    if (!button) return;
+    event.preventDefault();
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(nextTheme);
+    try { localStorage.setItem('gabriel-site-theme', nextTheme); } catch {}
+  });
   const filters = document.querySelectorAll('.filter-tab');
   const cards = document.querySelectorAll('[data-category]');
   filters.forEach(button => button.addEventListener('click', () => {

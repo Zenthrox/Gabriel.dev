@@ -18,7 +18,8 @@ module.exports = async function handler(req, res) {
     if (!response.ok) return res.status(401).json({ error: 'Your session could not be verified. Please sign in again.' });
     const user = await response.json();
     if (!user.email || user.email.toLowerCase() !== ADMIN_EMAIL) return res.status(403).json({ error: 'This account is not authorised for the salary tracker.' });
-    res.setHeader('Set-Cookie', 'salary_admin_session=' + encodeURIComponent(token) + '; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=3600');
+    // Eight-hour absolute cap; the browser enforces the shorter 30-minute idle timeout.
+    res.setHeader('Set-Cookie', 'salary_admin_session=' + encodeURIComponent(token) + '; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=28800');
     return res.status(200).json({ ok: true });
   } catch (_) {
     return res.status(502).json({ error: 'Authentication service unavailable. Please try again.' });
