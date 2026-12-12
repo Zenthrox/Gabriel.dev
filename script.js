@@ -23,6 +23,15 @@
       }
     });
   }
+  const privateSalaryAccess = document.getElementById('privateSalaryAccess');
+  if (privateSalaryAccess) {
+    fetch('/api/auth/session', { method: 'GET', credentials: 'same-origin', cache: 'no-store' })
+      .then(response => response.ok ? response.json() : null)
+      .then(result => {
+        if (result && result.authenticated === true) privateSalaryAccess.style.display = 'inline-flex';
+      })
+      .catch(() => {});
+  }
   const activityList = document.getElementById('githubActivityList');
   if (activityList) {
     const labels = {
