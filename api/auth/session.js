@@ -4,6 +4,27 @@ const ADMIN_EMAIL = 'gabrielasante.org@gmail.com';
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'GET') {
+    const cookies = (req.headers.cookie || '').split(';').map(part => part.trim());
+    const entry = cookies.find(part => part.startsWith('salary_admin_session='));
+    if (!entry) return res.status(200).json({ authenticated: false });
+    let sessionToken;
+    try { sessionToken = decodeURIComponent(entry.slice('salary_admin_session='.length)); } catch (_) {
+      return res.status(200).json({ authenticated: false });
+    }
+    try {
+      const response = await fetch(SUPABASE_URL + '/auth/v1/user', {
+        headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + sessionToken }
+      });
+      if (!response.ok) return res.status(200).json({ authenticated: false });
+      const user = await response.json();
+      return res.status(200).json({
+        authenticated: Boolean(user.email && user.email.toLowerCase() === ADMIN_EMAIL)
+      });
+    } catch (_) {
+      return res.status(200).json({ authenticated: false });
+    }
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const origin = req.headers.origin;
   const host = req.headers.host;
