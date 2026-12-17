@@ -31,7 +31,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).end();
   }
 
-  const match = (req.headers.cookie || '').match(/(?:^|;\\s*)salary_admin_session=([^;]+)/);
+  const match = (req.headers.cookie || '').match(/(?:^|;\s*)salary_admin_session=([^;]+)/);
   if (!match) return redirectToLogin(res);
 
   let token;
