@@ -79,7 +79,7 @@
         if (entries.length > 5000) throw new Error('The backup contains too many attendance records.');
         const clean = {};
         for (const [date, record] of entries) {
-          if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || new Date(date + 'T00:00:00Z').toISOString().slice(0,10) !== date) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date + 'T00:00:00Z').toISOString().slice(0,10) !== date) {
             throw new Error('The backup contains an invalid attendance date.');
           }
           if (!record || typeof record !== 'object' || Array.isArray(record)) throw new Error('An attendance record is invalid.');
@@ -100,7 +100,7 @@
             throw new Error('The backup contains an invalid ' + key + ' setting.');
           }
         }
-        if (typeof backup.selectedMonth !== 'string' || !/^\\d{4}-(0[1-9]|1[0-2])$/.test(backup.selectedMonth)) {
+        if (typeof backup.selectedMonth !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(backup.selectedMonth)) {
           throw new Error('The backup selected month is invalid.');
         }
         if (!window.confirm('Import ' + entries.length + ' attendance dates? Imported dates will replace matching dates; other records already in this tracker will be preserved.')) return;
