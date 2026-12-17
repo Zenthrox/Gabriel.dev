@@ -1,6 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "proxy": {
-    "entrypoint": "proxy.js"
-  }
+    "entrypoint": "proxy.js",
+    "matcher": "/salary"
+  },
+  "rewrites": [
+    {
+      "source": "/salary",
+      "destination": "/api/salary"
+    }
+  ]
 }
