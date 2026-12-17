@@ -22,14 +22,14 @@
     signingOut = true;
     clearTimeout(timer);
     button.disabled = true;
-    button.textContent = reason === 'idle' ? 'Session expired…' : 'Signing out…';
+    button.textContent = reason === 'idle' || reason === 'expired' ? 'Session expired…' : 'Signing out…';
     try {
       await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin', keepalive: true });
     } catch (_) {
       // The protected route will still reject an expired or cleared session.
     } finally {
       try { localStorage.removeItem(ACTIVITY_KEY); } catch (_) {}
-      location.replace('/admin-login.html?reason=' + (reason === 'idle' ? 'timeout' : 'logout'));
+      location.replace('/admin-login.html?reason=' + (reason === 'idle' ? 'timeout' : reason === 'expired' ? 'expired' : 'logout'));
     }
   };
 
@@ -64,8 +64,25 @@
   ['pointerdown', 'keydown', 'touchstart', 'scroll', 'click'].forEach(type => {
     document.addEventListener(type, recordActivity, { passive: true });
   });
+  const verifySession = async () => {
+    if (signingOut) return;
+    try {
+      const response = await fetch('/api/auth/session', { method: 'GET', credentials: 'same-origin', cache: 'no-store' });
+      const session = response.ok ? await response.json() : null;
+      if (!session || session.authenticated !== true) signOut('expired');
+    } catch (_) {
+      // Retry on the next interval; transient network errors do not immediately end the session.
+    }
+  };
+
+  verifySession();
+  setInterval(verifySession, 5 * 60 * 1000);
+
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) checkIdle();
+    if (!document.hidden) {
+      checkIdle();
+      verifySession();
+    }
   });
   window.addEventListener('storage', event => {
     if (event.key === ACTIVITY_KEY) checkIdle();
