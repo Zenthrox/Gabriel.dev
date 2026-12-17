@@ -5,7 +5,7 @@ const SUPABASE_KEY = 'sb_publishable_Ax5XFpz7Rq8bdE9XqLZ7WQ_ewGxIwLa';
 const ADMIN_EMAIL = 'gabrielasante.org@gmail.com';
 
 export default async function proxy(request) {
-  const token = request.headers.get('cookie')?.match(/(?:^|;\\s*)salary_admin_session=([^;]+)/)?.[1];
+  const token = request.headers.get('cookie')?.match(/(?:^|;\s*)salary_admin_session=([^;]+)/)?.[1];
   if (token) {
     try {
       const response = await fetch(SUPABASE_URL + '/auth/v1/user', {
