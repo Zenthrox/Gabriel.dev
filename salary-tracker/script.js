@@ -113,6 +113,100 @@
   const safeRead = key => { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; } };
   const attendanceKey = 'work-tracker-attendance';
   const attendance = safeRead(attendanceKey);
+
+  const backupExportButton = document.getElementById('exportBackup');
+  const backupImportButton = document.getElementById('importBackupButton');
+  const backupFileInput = document.getElementById('importBackupFile');
+  const backupStatus = document.getElementById('backupStatus');
+  const setBackupStatus = message => { if (backupStatus) backupStatus.textContent = message; };
+  if (backupExportButton) backupExportButton.addEventListener('click', () => {
+    try {
+      const backup = {
+        schema: 'gabriel-work-salary-backup',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        attendance,
+        settings: {
+          dailyRate: Number(document.getElementById('dailyRate').value),
+          ssnitRate: Number(document.getElementById('ssnitRate').value),
+          hoursPerShift: Number(document.getElementById('hoursPerShift').value)
+        },
+        selectedMonth: document.getElementById('trackerMonth').value
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'gabriel-work-salary-backup-' + new Date().toISOString().slice(0,10) + '.json';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      setBackupStatus('Backup downloaded. Keep the JSON file somewhere safe.');
+    } catch (_) {
+      setBackupStatus('Could not create the backup. Check browser download permissions and try again.');
+    }
+  });
+  if (backupImportButton && backupFileInput) {
+    backupImportButton.addEventListener('click', () => backupFileInput.click());
+    backupFileInput.addEventListener('change', async () => {
+      const file = backupFileInput.files && backupFileInput.files[0];
+      if (!file) return;
+      try {
+        if (file.size > 2 * 1024 * 1024) throw new Error('The backup is larger than 2 MB.');
+        const backup = JSON.parse(await file.text());
+        if (!backup || backup.schema !== 'gabriel-work-salary-backup' || backup.version !== 1) {
+          throw new Error('This file is not a supported Work & Salary Tracker backup.');
+        }
+        if (!backup.attendance || typeof backup.attendance !== 'object' || Array.isArray(backup.attendance)) {
+          throw new Error('The backup attendance data is invalid.');
+        }
+        const entries = Object.entries(backup.attendance);
+        if (entries.length > 5000) throw new Error('The backup contains too many attendance records.');
+        const clean = {};
+        for (const [date, record] of entries) {
+          if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || new Date(date + 'T00:00:00Z').toISOString().slice(0,10) !== date) {
+            throw new Error('The backup contains an invalid attendance date.');
+          }
+          if (!record || typeof record !== 'object' || Array.isArray(record)) throw new Error('An attendance record is invalid.');
+          if (record.status != null && !['', 'Worked', 'Absent', 'Off'].includes(record.status)) throw new Error('An attendance status is invalid.');
+          if (record.shift != null && !['', 'Morning', 'Afternoon', 'Night'].includes(record.shift)) throw new Error('A shift value is invalid.');
+          if (record.note != null && (typeof record.note !== 'string' || record.note.length > 500)) throw new Error('An attendance note is invalid or too long.');
+          clean[date] = {
+            ...(record.status != null ? { status: record.status } : {}),
+            ...(record.shift != null ? { shift: record.shift } : {}),
+            ...(record.note != null ? { note: record.note } : {})
+          };
+        }
+        const importedSettings = backup.settings || {};
+        const settingRules = { dailyRate: [0, 1000000], ssnitRate: [0, 100], hoursPerShift: [0, 24] };
+        for (const [key, range] of Object.entries(settingRules)) {
+          const value = importedSettings[key];
+          if (typeof value !== 'number' || !Number.isFinite(value) || value < range[0] || value > range[1]) {
+            throw new Error('The backup contains an invalid ' + key + ' setting.');
+          }
+        }
+        if (typeof backup.selectedMonth !== 'string' || !/^\\d{4}-(0[1-9]|1[0-2])$/.test(backup.selectedMonth)) {
+          throw new Error('The backup selected month is invalid.');
+        }
+        if (!window.confirm('Import ' + entries.length + ' attendance dates? Imported dates will replace matching dates; other records already in this tracker will be preserved.')) return;
+        Object.assign(attendance, clean);
+        localStorage.setItem(attendanceKey, JSON.stringify(attendance));
+        for (const key of Object.keys(settingRules)) {
+          document.getElementById(key).value = String(importedSettings[key]);
+          localStorage.setItem('work-tracker-' + key, String(importedSettings[key]));
+        }
+        document.getElementById('trackerMonth').value = backup.selectedMonth;
+        localStorage.setItem('work-tracker-month', backup.selectedMonth);
+        render();
+        setBackupStatus('Import complete. ' + entries.length + ' attendance dates were merged into this browser.');
+      } catch (error) {
+        setBackupStatus(error.message || 'Could not import this backup.');
+      } finally {
+        backupFileInput.value = '';
+      }
+    });
+  }
   const settingIds = ['dailyRate','ssnitRate','hoursPerShift'];
   settingIds.forEach(id => {
     const input = document.getElementById(id), saved = localStorage.getItem('work-tracker-'+id);
