@@ -13,6 +13,92 @@
       menuButton.querySelector('span').textContent = '☰';
     }));
   }
+  if (nav) {
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+    nav.querySelectorAll('a').forEach(link => {
+      const target = link.getAttribute('href');
+      if (target === currentPage) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      }
+    });
+  }
+  const privateSalaryAccess = document.getElementById('privateSalaryAccess');
+  if (privateSalaryAccess) {
+    fetch('/api/auth/session', { method: 'GET', credentials: 'same-origin', cache: 'no-store' })
+      .then(response => response.ok ? response.json() : null)
+      .then(result => {
+        if (result && result.authenticated === true) privateSalaryAccess.style.display = 'inline-flex';
+      })
+      .catch(() => {});
+  }
+  const activityList = document.getElementById('githubActivityList');
+  if (activityList) {
+    const labels = {
+      PushEvent: 'Pushed code',
+      PullRequestEvent: 'Worked on a pull request',
+      IssuesEvent: 'Updated an issue',
+      CreateEvent: 'Created a branch or repository',
+      ReleaseEvent: 'Published a release',
+      ForkEvent: 'Forked a repository',
+      WatchEvent: 'Starred a repository'
+    };
+    fetch('https://api.github.com/users/Zenthrox/events/public?per_page=5', {
+      headers: { Accept: 'application/vnd.github+json' }
+    }).then(response => {
+      if (!response.ok) throw new Error('GitHub activity is temporarily unavailable.');
+      return response.json();
+    }).then(events => {
+      activityList.replaceChildren();
+      const visible = events.filter(event => labels[event.type]).slice(0, 4);
+      if (!visible.length) throw new Error('No recent public activity to display yet.');
+      visible.forEach(event => {
+        const item = document.createElement('article');
+        const title = document.createElement('strong');
+        const repoName = document.createElement('span');
+        const time = document.createElement('time');
+        title.textContent = labels[event.type];
+        repoName.textContent = event.repo?.name || 'GitHub repository';
+        time.textContent = new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(event.created_at));
+        time.dateTime = event.created_at;
+        item.append(title, repoName, time);
+        activityList.append(item);
+      });
+    }).catch(() => {
+      activityList.innerHTML = '<p class="activity-fallback">Recent public activity could not be loaded. Visit the GitHub profile for repositories and updates.</p>';
+    });
+  }
+  const themeButton = document.querySelector('#themeToggle');
+  const readTheme = () => {
+    try { return localStorage.getItem('gabriel-site-theme'); } catch { return null; }
+  };
+  const preferredTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const applyTheme = theme => {
+    const selected = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = selected;
+    document.body.dataset.theme = selected;
+    document.documentElement.style.colorScheme = selected;
+    const button = document.querySelector('#themeToggle');
+    if (button) {
+      button.textContent = selected === 'dark' ? '☀' : '☾';
+      button.setAttribute('aria-label', selected === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      button.setAttribute('aria-pressed', String(selected === 'dark'));
+      button.title = selected === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    }
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', selected === 'dark' ? '#101613' : '#f2f1eb');
+  };
+  const savedTheme = readTheme();
+  applyTheme(savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : preferredTheme);
+  // Delegate the click so the control still works if page markup is adjusted later.
+  document.addEventListener('click', event => {
+    const button = event.target.closest('#themeToggle');
+    if (!button) return;
+    event.preventDefault();
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(nextTheme);
+    try { localStorage.setItem('gabriel-site-theme', nextTheme); } catch {}
+  });
   const filters = document.querySelectorAll('.filter-tab');
   const cards = document.querySelectorAll('[data-category]');
   filters.forEach(button => button.addEventListener('click', () => {

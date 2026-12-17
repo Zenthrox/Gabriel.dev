@@ -4,7 +4,6 @@ const SUPABASE_URL = 'https://maevmgueqwwgbgizphlz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Ax5XFpz7Rq8bdE9XqLZ7WQ_ewGxIwLa';
 const ADMIN_EMAIL = 'gabrielasante.org@gmail.com';
 
-export const config = { matcher: ['/salary.html'] };
 
 export default async function proxy(request) {
   const token = request.headers.get('cookie')?.match(/(?:^|;\s*)salary_admin_session=([^;]+)/)?.[1];
